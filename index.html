@@ -1,1 +1,215 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Heri Files</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f3f6fb;color:#172033}
+header{background:#123b70;color:white;padding:25px 16px;text-align:center}
+header h1{margin:0;font-size:30px}
+header p{margin:8px 0 0}
+main{max-width:850px;margin:25px auto;padding:15px}
+.card{background:white;padding:20px;border-radius:12px;margin-bottom:18px;box-shadow:0 2px 9px #00000010}
+input,button{width:100%;padding:12px;margin:7px 0;border:1px solid #ccd3df;border-radius:7px;font-size:15px}
+button{background:#1456a0;color:white;border:0;cursor:pointer}
+button:hover{background:#0d3d75}
+.file{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 0;border-bottom:1px solid #eee}
+.file a{color:#1456a0;text-decoration:none;font-weight:bold}
+.file button{width:auto;padding:8px 12px;background:#b52c35}
+.small{font-size:13px;color:#667085}
+#adminPanel{display:none}
+#message{margin:10px 0;color:#1456a0}
+footer{text-align:center;padding:20px;color:#667085}
+</style>
+</head>
+<body>
+
+<header>
+<h1>Heri Files</h1>
+<p>Your public document sharing website</p>
+</header>
+
+<main>
+<section class="card">
+<h2>Available Documents</h2>
+<p class="small">Browse and download public documents.</p>
+<input id="search" type="search" placeholder="Search files..." oninput="filterFiles()">
+<div id="fileList">Loading files...</div>
+</section>
+
+<section class="card">
+<h2>Admin Login</h2>
+<p class="small">Only the website administrator can upload or delete files.</p>
+<input id="email" type="email" placeholder="Admin email">
+<input id="password" type="password" placeholder="Admin password">
+<button onclick="login()">Login</button>
+<button onclick="logout()">Logout</button>
+<div id="message"></div>
+</section>
+
+<section class="card" id="adminPanel">
+<h2>Upload a Document</h2>
+<input id="uploadFile" type="file">
+<button onclick="uploadFile()">Upload Document</button>
+<p class="small">Only upload documents intended for public access.</p>
+</section>
+</main>
+
+<footer>© 2026 Heri Files</footer>
+
+<script>
+const SUPABASE_URL = "https://centnpgdempleudgyorb.supabase.co";
+const SUPABASE_KEY = "sb_publishable_mecBmM67hm45ZqzmhqOX3g_T7wLbgRK";
+const BUCKET = "heri-files";
+
+const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+let allFiles = [];
+
+async function loadFiles(){
+ const list = document.getElementById("fileList");
+ list.textContent = "Loading files...";
+
+ const {data,error} = await db.storage.from(BUCKET).list("",{
+  limit:100,
+  sortBy:{column:"name",order:"asc"}
+ });
+
+ if(error){
+  list.textContent = "Could not load files. Please try again later.";
+  return;
+ }
+
+ allFiles = (data || []).filter(f => f.name && f.name !== ".emptyFolderPlaceholder");
+ displayFiles(allFiles);
+}
+
+function displayFiles(files){
+ const list = document.getElementById("fileList");
+ list.innerHTML = "";
+
+ if(files.length === 0){
+  list.textContent = "No documents available yet.";
+  return;
+ }
+
+ files.forEach(file => {
+  const path = file.name;
+  const {data} = db.storage.from(BUCKET).getPublicUrl(path);
+
+  const item = document.createElement("div");
+  item.className = "file";
+
+  const link = document.createElement("a");
+  link.href = data.publicUrl;
+  link.target = "_blank";
+  link.rel = "noopener";
+  link.textContent = path;
+
+  const actions = document.createElement("div");
+  const download = document.createElement("a");
+  download.href = data.publicUrl;
+  download.target = "_blank";
+  download.rel = "noopener";
+  download.textContent = "Download";
+
+  actions.appendChild(download);
+
+  if(window.isAdmin){
+   const del = document.createElement("button");
+   del.textContent = "Delete";
+   del.onclick = () => deleteFile(path);
+   actions.appendChild(del);
+  }
+
+  item.appendChild(link);
+  item.appendChild(actions);
+  list.appendChild(item);
+ });
+}
+
+function filterFiles(){
+ const term = document.getElementById("search").value.toLowerCase();
+ displayFiles(allFiles.filter(f => f.name.toLowerCase().includes(term)));
+}
+
+async function login(){
+ const email = document.getElementById("email").value;
+ const password = document.getElementById("password").value;
+ const message = document.getElementById("message");
+
+ const {error} = await db.auth.signInWithPassword({email,password});
+
+ if(error){
+  message.textContent = "Login failed. Check your email and password.";
+  return;
+ }
+
+ message.textContent = "Login successful.";
+ window.isAdmin = true;
+ document.getElementById("adminPanel").style.display = "block";
+ await loadFiles();
+}
+
+async function logout(){
+ await db.auth.signOut();
+ window.isAdmin = false;
+ document.getElementById("adminPanel").style.display = "none";
+ document.getElementById("message").textContent = "You are logged out.";
+ await loadFiles();
+}
+
+async function uploadFile(){
+ const file = document.getElementById("uploadFile").files[0];
+ const message = document.getElementById("message");
+
+ if(!file){
+  message.textContent = "Please choose a file first.";
+  return;
+ }
+
+ const {data:sessionData} = await db.auth.getSession();
+ if(!sessionData.session){
+  message.textContent = "Please login first.";
+  return;
+ }
+
+ const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g,"_");
+ const path = Date.now() + "_" + safeName;
+
+ const {error} = await db.storage.from(BUCKET).upload(path,file);
+
+ if(error){
+  message.textContent = "Upload failed: " + error.message;
+  return;
+ }
+
+ message.textContent = "Document uploaded successfully.";
+ document.getElementById("uploadFile").value = "";
+ await loadFiles();
+}
+
+async function deleteFile(path){
+ if(!confirm("Are you sure you want to delete this file?")) return;
+
+ const {error} = await db.storage.from(BUCKET).remove([path]);
+
+ if(error){
+  document.getElementById("message").textContent = "Delete failed: " + error.message;
+  return;
+ }
+
+ document.getElementById("message").textContent = "File deleted.";
+ await loadFiles();
+}
+
+window.isAdmin = false;
+loadFiles();
+</script>
+</body>
+</html>
+
