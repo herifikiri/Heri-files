@@ -83,21 +83,45 @@ const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 let allFiles = [];
 
 async function loadFiles(){
- const list = document.getElementById("fileList");
- list.textContent = "Loading files...";
+  const list = document.getElementById("fileList");
+  list.textContent = "Loading files...";
 
- const {data,error} = await db.storage.from(BUCKET).list("",{
-  limit:100,
-  sortBy:{column:"name",order:"asc"}
- });
+  const categories = [
+    "Linear Algebra",
+    "Calculus",
+    "Discrete Probability Distribution",
+    "Communication Skills",
+    "Data Science and AI",
+    "Programming with C++",
+    "Basics of Statistics",
+    "ICT and Computer"
+  ];
 
- if(error){
-  list.textContent = "Could not load files. Please try again later.";
-  return;
- }
+  allFiles = [];
 
- allFiles = (data || []).filter(f => f.name && f.name !== ".emptyFolderPlaceholder");
- displayFiles(allFiles);
+  for (const category of categories) {
+    const { data, error } = await db.storage.from(BUCKET).list(category, {
+      limit: 100,
+      sortBy: { column: "name", order: "asc" }
+    });
+
+    if (error) {
+      list.textContent = "Could not load files. Please try again later.";
+      return;
+    }
+
+    (data || []).forEach(file => {
+      if (file.name && file.name !== ".emptyFolderPlaceholder") {
+        allFiles.push({
+          ...file,
+          name: file.name,
+          category: category
+        });
+      }
+    });
+  }
+
+  displayFiles(allFiles);
 }
 
 function displayFiles(files){
@@ -110,7 +134,7 @@ function displayFiles(files){
  }
 
  files.forEach(file => {
-  const path = file.name;
+  const path = file.category + "/" + file.name;
   const {data} = db.storage.from(BUCKET).getPublicUrl(path);
 
   const item = document.createElement("div");
@@ -120,7 +144,7 @@ function displayFiles(files){
   link.href = data.publicUrl;
   link.target = "_blank";
   link.rel = "noopener";
-  link.textContent = path;
+  link.textContent = file.name;
 
   const actions = document.createElement("div");
   const download = document.createElement("a");
