@@ -53,6 +53,17 @@ footer{text-align:center;padding:20px;color:#667085}
 
 <section class="card" id="adminPanel">
 <h2>Upload a Document</h2>
+<select id="fileCategory">
+  <option value="">Choose Category</option>
+  <option value="Linear Algebra">Linear Algebra</option>
+  <option value="Calculus">Calculus</option>
+  <option value="Discrete Probability Distribution">Discrete Probability Distribution</option>
+  <option value="Communication Skills">Communication Skills</option>
+  <option value="Data Science and AI">Data Science and AI</option>
+  <option value="Programming with C++">Programming with C++</option>
+  <option value="Basics of Statistics">Basics of Statistics</option>
+  <option value="ICT and Computer">ICT and Computer</option>
+</select>
 <input id="uploadFile" type="file">
 <button onclick="uploadFile()">Upload Document</button>
 <p class="small">Only upload documents intended for public access.</p>
@@ -167,6 +178,12 @@ async function logout(){
 async function uploadFile(){
  const file = document.getElementById("uploadFile").files[0];
  const message = document.getElementById("message");
+ const category = document.getElementById("fileCategory").value;
+
+if(!category){
+  message.textContent = "Please choose a category.";
+  return;
+}
 
  if(!file){
   message.textContent = "Please choose a file first.";
@@ -181,7 +198,7 @@ if(!sessionData.session || sessionData.session.user.id !== ADMIN_UID){
    }
 
  const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g,"_");
- const path = Date.now() + "_" + safeName;
+ const path = category + "/" + Date.now() + "_" + safeName;
 
  const {error} = await db.storage.from(BUCKET).upload(path,file);
 
