@@ -243,6 +243,14 @@ footer {
   <option value="Basics of Statistics">Basics of Statistics</option>
   <option value="ICT and Computer">ICT and Computer</option>
 </select>
+  <label for="documentType">Document Type</label>
+
+<select id="documentType">
+  <option value="">Choose Document Type</option>
+  <option value="Notes">Notes</option>
+  <option value="Assignments">Assignments</option>
+  <option value="Past Papers">Past Papers</option>
+</select>
 <input id="uploadFile" type="file">
 <button onclick="uploadFile()">Upload Document</button>
 <p class="small">Only upload documents intended for public access.</p>
@@ -279,7 +287,12 @@ async function loadFiles(){
   allFiles = [];
 
   for (const category of categories) {
-    const { data, error } = await db.storage.from(BUCKET).list(category, {
+  const types = ["Notes", "Assignments", "Past Papers"];
+
+  for (const type of types) {
+    const folder = category + "/" + type;
+
+    const { data, error } = await db.storage.from(BUCKET).list(folder, {
       limit: 100,
       sortBy: { column: "name", order: "asc" }
     });
@@ -294,10 +307,13 @@ async function loadFiles(){
         allFiles.push({
           ...file,
           name: file.name,
-          category: category
+          category: category,
+          documentType: type,
+          storagePath: folder + "/" + file.name
         });
       }
     });
+  }
   }
 
   document.getElementById("fileList").innerHTML = "";
@@ -408,6 +424,12 @@ async function uploadFile(){
  const file = document.getElementById("uploadFile").files[0];
  const message = document.getElementById("message");
  const category = document.getElementById("fileCategory").value;
+ const documentType = document.getElementById("documentType").value;
+
+if (!documentType) {
+  message.textContent = "Please choose document type.";
+  return;
+} 
 
 if(!category){
   message.textContent = "Please choose a category.";
@@ -427,7 +449,7 @@ if(!sessionData.session || sessionData.session.user.id !== ADMIN_UID){
    }
 
  const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g,"_");
- const path = category + "/" + Date.now() + "_" + safeName;
+ const path = category + "/" + documentType + "/" + Date.now() + "_" + safeName;
 
  const {error} = await db.storage.from(BUCKET).upload(path,file);
 
