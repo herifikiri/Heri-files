@@ -129,7 +129,33 @@ footer {
   .stream-buttons button {
     width: 100%;
   }
-  }  
+  } 
+  .category-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 15px;
+  margin-top: 20px;
+}
+
+.category-grid button {
+  background: #202c40;
+  color: #ffffff;
+  border: 1px solid #334155;
+  border-radius: 12px;
+  padding: 20px 12px;
+  min-height: 90px;
+  cursor: pointer;
+}
+
+.category-grid button:hover {
+  background: #1d4ed8;
+}
+
+@media (max-width: 600px) {
+  .category-grid {
+    grid-template-columns: 1fr;
+  }
+  }
 </style>
 </head>
 <body>
@@ -162,13 +188,36 @@ footer {
 </section>
 
 <section class="card" id="libraryPage" style="display:none;">
+  <div id="categoryPage">
+  <h2>Your Modules</h2>
+  <div class="category-grid">
+    <button onclick="openCategory('Linear Algebra')">Linear Algebra</button>
+    <button onclick="openCategory('Calculus')">Calculus</button>
+    <button onclick="openCategory('Discrete Probability Distribution')">Discrete Probability Distribution</button>
+    <button onclick="openCategory('Communication Skills')">Communication Skills</button>
+    <button onclick="openCategory('Data Science and AI')">Data Science and AI</button>
+    <button onclick="openCategory('Programming with C++')">Programming with C++</button>
+    <button onclick="openCategory('Basics of Statistics')">Basics of Statistics</button>
+    <button onclick="openCategory('ICT and Computer')">ICT and Computer</button>
+  </div>
+</div>
+
+<div id="documentsPage" style="display:none;">
+  <button type="button" onclick="backToCategories()">← Back to Modules</button>
+  <h2 id="categoryTitle"></h2>
+
+<input
+  id="search"
+  type="search"
+  placeholder="Search documents..."
+  oninput="filterFiles()"
+>
+
+<div id="fileList"></div>
+</div>
   <button type="button" onclick="backToWelcome()">
   ← Back to Streams
   </button>
-<h2>Available Documents</h2>
-<p class="small">Browse and download public documents.</p>
-<input id="search" type="search" placeholder="Search files..." oninput="filterFiles()">
-<div id="fileList">Loading files...</div>
 </section>
 
 <section class="card">
@@ -251,7 +300,7 @@ async function loadFiles(){
     });
   }
 
-  displayFiles(allFiles);
+  document.getElementById("fileList").innerHTML = "";
 }
 
 function displayFiles(files){
@@ -297,10 +346,36 @@ function displayFiles(files){
   list.appendChild(item);
  });
 }
+  let selectedCategory = "";
+
+function openCategory(category) {
+  selectedCategory = category;
+
+  document.getElementById("categoryPage").style.display = "none";
+  document.getElementById("documentsPage").style.display = "block";
+  document.getElementById("categoryTitle").textContent = category;
+
+  const categoryFiles = allFiles.filter(file => file.category === category);
+  displayFiles(categoryFiles);
+}
+
+function backToCategories() {
+  document.getElementById("documentsPage").style.display = "none";
+  document.getElementById("categoryPage").style.display = "block";
+}
 
 function filterFiles(){
  const term = document.getElementById("search").value.toLowerCase();
- displayFiles(allFiles.filter(f => f.name.toLowerCase().includes(term)));
+
+const categoryFiles = allFiles.filter(
+  f => f.category === selectedCategory
+);
+
+displayFiles(
+  categoryFiles.filter(
+    f => f.name.toLowerCase().includes(term)
+  )
+);
 }
 
 async function login(){
