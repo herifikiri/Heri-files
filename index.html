@@ -329,7 +329,7 @@ function displayFiles(files){
  }
 
  files.forEach(file => {
-  const path = file.category + "/" + file.name;
+  const path = file.storagePath;
   const {data} = db.storage.from(BUCKET).getPublicUrl(path);
 
   const item = document.createElement("div");
