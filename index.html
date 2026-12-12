@@ -363,49 +363,75 @@ updateRecentUploads();
 document.getElementById("fileList").innerHTML = "";
 }
 
-function displayFiles(files){
- const list = document.getElementById("fileList");
- list.innerHTML = "";
+function displayFiles(files) {
+  const list = document.getElementById("fileList");
+  list.innerHTML = "";
 
- if(files.length === 0){
-  list.textContent = "No documents available yet.";
-  return;
- }
-
- files.forEach(file => {
-  const path = file.storagePath;
-  const {data} = db.storage.from(BUCKET).getPublicUrl(path);
-
-  const item = document.createElement("div");
-  item.className = "file";
-
-  const link = document.createElement("a");
-  link.href = data.publicUrl;
-  link.target = "_blank";
-  link.rel = "noopener";
-  link.textContent = file.name + " (" + file.documentType + ")";
-
-  const actions = document.createElement("div");
-  const download = document.createElement("a");
-  download.href = data.publicUrl;
-  download.target = "_blank";
-  download.rel = "noopener";
-  download.textContent = "Download";
-
-  actions.appendChild(download);
-
-  if(window.isAdmin){
-   const del = document.createElement("button");
-   del.textContent = "Delete";
-   del.onclick = () => deleteFile(path);
-   actions.appendChild(del);
+  if (files.length === 0) {
+    list.textContent = "No documents available yet.";
+    return;
   }
 
-  item.appendChild(link);
-  item.appendChild(actions);
-  list.appendChild(item);
- });
-}
+  files.forEach(file => {
+    const path = file.storagePath;
+
+    const { data } = db.storage
+      .from(BUCKET)
+      .getPublicUrl(path);
+
+    const item = document.createElement("div");
+    item.className = "file";
+
+    // File name
+    const link = document.createElement("a");
+    link.href = data.publicUrl;
+    link.target = "_blank";
+    link.rel = "noopener";
+    link.textContent = file.name;
+
+    // File information
+    const details = document.createElement("p");
+    details.textContent =
+      "Module: " + file.category +
+      " | Type: " + file.documentType;
+
+    const uploadDate = document.createElement("p");
+
+    if (file.created_at) {
+      uploadDate.textContent =
+        "Uploaded: " +
+        new Date(file.created_at).toLocaleDateString();
+    } else {
+      uploadDate.textContent = "Upload date unavailable";
+    }
+
+    // Actions
+    const actions = document.createElement("div");
+
+    const download = document.createElement("a");
+    download.href = data.publicUrl;
+    download.target = "_blank";
+    download.rel = "noopener";
+    download.textContent = "Download";
+
+    actions.appendChild(download);
+
+    if (window.isAdmin) {
+      const del = document.createElement("button");
+      del.textContent = "Delete";
+      del.onclick = () => deleteFile(path);
+
+      actions.appendChild(del);
+    }
+
+    item.appendChild(link);
+    item.appendChild(details);
+    item.appendChild(uploadDate);
+    item.appendChild(actions);
+
+    list.appendChild(item);
+  });
+    }
   let selectedCategory = "";
 
 function openCategory(category) {
