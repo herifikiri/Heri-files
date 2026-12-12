@@ -386,18 +386,22 @@ function backToCategories() {
   document.getElementById("categoryPage").style.display = "block";
 }
 
-function filterFiles(){
- const term = document.getElementById("search").value.toLowerCase();
+function filterFiles() {
+  const term = document.getElementById("search").value.toLowerCase();
+  const type = document.getElementById("typeFilter").value;
 
-const categoryFiles = allFiles.filter(
-  f => f.category === selectedCategory
-);
+  const categoryFiles = allFiles.filter(
+    file => file.category === selectedCategory
+  );
 
-displayFiles(
-  categoryFiles.filter(
-    f => f.name.toLowerCase().includes(term)
-  )
-);
+  const filteredFiles = categoryFiles.filter(file => {
+    const matchesName = file.name.toLowerCase().includes(term);
+    const matchesType = type === "" || file.documentType === type;
+
+    return matchesName && matchesType;
+  });
+
+  displayFiles(filteredFiles);
 }
 
 async function login(){
