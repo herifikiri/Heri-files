@@ -134,7 +134,7 @@ footer {
 </head>
 <body>
 
-<header class="hero">
+<header class="hero" id="welcomeHeader">
   <div class="brand">HERI FILES</div>
 
   <h1>Welcome to Heri Files</h1>
@@ -146,7 +146,7 @@ footer {
 </header>
 
 <main>
-<section class="stream-section">
+<section class="stream-section" id="streamSection">
   <h2>Choose Your Stream</h2>
   <p>Select your Data Science stream to enter the library.</p>
 
@@ -161,7 +161,10 @@ footer {
   </div>
 </section>
 
-<section class="card">
+<section class="card" id="libraryPage" style="display:none;">
+  <button type="button" onclick="backToWelcome()">
+  ← Back to Streams
+  </button>
 <h2>Available Documents</h2>
 <p class="small">Browse and download public documents.</p>
 <input id="search" type="search" placeholder="Search files..." oninput="filterFiles()">
@@ -386,6 +389,19 @@ async function deleteFile(path){
 
 window.isAdmin = false;
 loadFiles();
+function chooseStream(stream) {
+  document.getElementById("welcomeHeader").style.display = "none";
+  document.getElementById("streamSection").style.display = "none";
+  document.getElementById("libraryPage").style.display = "block";
+
+  window.selectedStream = stream;
+}
+
+function backToWelcome() {
+  document.getElementById("libraryPage").style.display = "none";
+  document.getElementById("welcomeHeader").style.display = "block";
+  document.getElementById("streamSection").style.display = "block";
+  }  
 </script>
 </body>
 </html>
