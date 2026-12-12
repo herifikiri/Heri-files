@@ -416,7 +416,31 @@ function backToCategories() {
   document.getElementById("documentsPage").style.display = "none";
   document.getElementById("categoryPage").style.display = "block";
 }
+function updateCategoryCounters() {
+  const counts = {
+    "count-linear-algebra": "Linear Algebra",
+    "count-calculus": "Calculus",
+    "count-discrete-probability": "Discrete Probability Distribution",
+    "count-communication-skills": "Communication Skills",
+    "count-data-science-ai": "Data Science and AI",
+    "count-programming-cpp": "Programming with C++",
+    "count-basics-statistics": "Basics of Statistics",
+    "count-ict-computer": "ICT and Computer"
+  };
 
+  for (const [id, category] of Object.entries(counts)) {
+    const element = document.getElementById(id);
+
+    if (element) {
+      const total = allFiles.filter(
+        file => file.category === category
+      ).length;
+
+      element.textContent =
+        total + (total === 1 ? " document" : " documents");
+    }
+  }
+}
 function filterFiles() {
   const term = document.getElementById("search").value.toLowerCase();
   const type = document.getElementById("typeFilter").value;
