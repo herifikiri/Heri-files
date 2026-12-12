@@ -339,7 +339,7 @@ function displayFiles(files){
   link.href = data.publicUrl;
   link.target = "_blank";
   link.rel = "noopener";
-  link.textContent = file.name;
+  link.textContent = file.name + " (" + file.documentType + ")";
 
   const actions = document.createElement("div");
   const download = document.createElement("a");
