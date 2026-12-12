@@ -24,16 +24,143 @@ button:hover{background:#0d3d75}
 #adminPanel{display:none}
 #message{margin:10px 0;color:#1456a0}
 footer{text-align:center;padding:20px;color:#667085}
+/* HERI FILES DARK PREMIUM DESIGN */
+
+body {
+  background: #080d18;
+  color: #f8fafc;
+  font-family: Arial, sans-serif;
+}
+
+header.hero {
+  background: linear-gradient(135deg, #111827, #172554);
+  color: white;
+  text-align: center;
+  padding: 45px 20px;
+  border-bottom: 1px solid #263449;
+}
+
+.brand {
+  color: #60a5fa;
+  font-weight: bold;
+  letter-spacing: 4px;
+  margin-bottom: 20px;
+}
+
+header.hero h1 {
+  font-size: 32px;
+  margin-bottom: 12px;
+}
+
+header.hero h2 {
+  color: #93c5fd;
+  font-size: 19px;
+}
+
+main {
+  max-width: 1000px;
+  margin: 25px auto;
+  padding: 15px;
+}
+
+.card, .stream-section {
+  background: #151e2e;
+  color: #f8fafc;
+  border: 1px solid #29364b;
+  border-radius: 18px;
+  padding: 22px;
+  margin-bottom: 22px;
+}
+
+.stream-section {
+  text-align: center;
+}
+
+.stream-buttons {
+  display: flex;
+  gap: 15px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.stream-buttons button {
+  width: auto;
+  min-width: 140px;
+  background: #1d4ed8;
+  border-radius: 12px;
+}
+
+input {
+  background: #0f172a;
+  color: white;
+  border: 1px solid #334155;
+  border-radius: 10px;
+}
+
+.file {
+  background: #202c40;
+  padding: 14px;
+  border-radius: 10px;
+  margin-bottom: 10px;
+}
+
+.file a {
+  color: #93c5fd;
+}
+
+footer {
+  background: #111827;
+  color: #94a3b8;
+}
+
+@media (max-width: 600px) {
+  header.hero h1 {
+    font-size: 25px;
+  }
+
+  main {
+    padding: 12px;
+  }
+
+  .stream-buttons {
+    flex-direction: column;
+  }
+
+  .stream-buttons button {
+    width: 100%;
+  }
+  }  
 </style>
 </head>
 <body>
 
-<header>
-<h1>Heri Files</h1>
-<p>Your public document sharing website</p>
+<header class="hero">
+  <div class="brand">HERI FILES</div>
+
+  <h1>Welcome to Heri Files</h1>
+
+  <h2>The Future Data Scientist from EASTC</h2>
+
+  <p>Your Academic Library</p>
+  <p>Notes, Assignments and Past Papers in One Place.</p>
 </header>
 
 <main>
+<section class="stream-section">
+  <h2>Choose Your Stream</h2>
+  <p>Select your Data Science stream to enter the library.</p>
+
+  <div class="stream-buttons">
+    <button type="button" onclick="chooseStream('Data Science A')">
+      Data Science A
+    </button>
+
+    <button type="button" onclick="chooseStream('Data Science B')">
+      Data Science B
+    </button>
+  </div>
+</section>
+
 <section class="card">
 <h2>Available Documents</h2>
 <p class="small">Browse and download public documents.</p>
