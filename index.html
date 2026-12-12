@@ -205,7 +205,13 @@ footer {
 <div id="documentsPage" style="display:none;">
   <button type="button" onclick="backToCategories()">← Back to Modules</button>
   <h2 id="categoryTitle"></h2>
-
+<label for="typeFilter">Browse by Type</label>
+<select id="typeFilter" onchange="filterFiles()">
+  <option value="">All Types</option>
+  <option value="Notes">Notes</option>
+  <option value="Assignments">Assignments</option>
+  <option value="Past Papers">Past Papers</option>
+</select>
 <input
   id="search"
   type="search"
