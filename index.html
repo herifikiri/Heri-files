@@ -447,6 +447,40 @@ function updateCategoryCounters() {
     }
   }
 }
+  function updateRecentUploads() {
+  const container = document.getElementById("recentUploadsList");
+  container.innerHTML = "";
+
+  const recentFiles = [...allFiles]
+    .sort((a, b) =>
+      new Date(b.created_at || 0) - new Date(a.created_at || 0)
+    )
+    .slice(0, 5);
+
+  if (recentFiles.length === 0) {
+    container.textContent = "No documents uploaded yet.";
+    return;
+  }
+
+  recentFiles.forEach(file => {
+    const item = document.createElement("div");
+    item.className = "file";
+
+    const link = document.createElement("a");
+    const { data } = db.storage.from(BUCKET).getPublicUrl(file.storagePath);
+
+    link.href = data.publicUrl;
+    link.textContent = file.name;
+    link.target = "_blank";
+
+    const details = document.createElement("p");
+    details.textContent = file.category + " • " + file.documentType;
+
+    item.appendChild(link);
+    item.appendChild(details);
+    container.appendChild(item);
+  });
+  }
 function filterFiles() {
   const term = document.getElementById("search").value.toLowerCase();
   const type = document.getElementById("typeFilter").value;
