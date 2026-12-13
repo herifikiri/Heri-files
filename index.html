@@ -765,6 +765,30 @@ footer {
   transform: scale(0.96);
   opacity: 0.85;
   }
+  /* MOBILE RESPONSIVENESS */
+html, body {
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+img, input, select, button {
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+@media (max-width: 480px) {
+  .hero h1 {
+    font-size: 26px;
+  }
+
+  #libraryPage {
+    padding: 15px;
+  }
+
+  .stream-buttons {
+    grid-template-columns: 1fr;
+  }
+}
 </style>
 </head>
 <body>
