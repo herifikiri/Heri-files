@@ -735,6 +735,10 @@ function openCategory(category) {
   const categoryFiles = allFiles.filter(file => file.category === category);
   displayFiles(categoryFiles);
 }
+  function backToModules() {
+  document.getElementById("documentPage").style.display = "none";
+  document.getElementById("categoryPage").style.display = "block";
+  }
 
 function backToCategories() {
   document.getElementById("documentsPage").style.display = "none";
