@@ -612,39 +612,33 @@ footer {
   font-weight: bold;
   text-decoration: none;
 }
-  /* DOWNLOAD AND DELETE BUTTONS */
-
-#fileList .file > div {
-  display: flex;
-  flex-direction: row;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 10px;
-}
-
-#fileList .file div a,
+  #fileList .file div a,
 #fileList .file button {
+  width: 44px;
+  height: 44px;
+  padding: 0;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 7px;
-  padding: 11px 17px;
+  font-size: 0;
   border-radius: 10px;
-  font-size: 14px;
-  font-weight: bold;
   text-decoration: none;
   cursor: pointer;
-  margin: 0;
 }
 
 #fileList .file div a::before {
   content: "↓";
-  font-size: 19px;
+  font-size: 24px;
 }
 
 #fileList .file button::before {
   content: "🗑";
-  font-size: 15px;
+  font-size: 20px;
+}
+
+#fileList .file div a {
+  background: #d4a72c;
+  color: #071a35;
 }
 
 #fileList .file button {
