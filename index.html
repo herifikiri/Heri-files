@@ -731,6 +731,24 @@ footer {
     grid-template-columns: 1fr;
   }
   }
+  .empty-state {
+  text-align: center;
+  padding: 35px 15px;
+  background: linear-gradient(145deg, #102b50, #1b4778);
+  border: 1px solid #d4a72c;
+  border-radius: 16px;
+  color: #dbeafe;
+}
+
+.empty-icon {
+  font-size: 42px;
+  margin-bottom: 12px;
+}
+
+.empty-state h3 {
+  color: #f5c542;
+  margin-bottom: 10px;
+}
 </style>
 </head>
 <body>
@@ -972,9 +990,15 @@ function displayFiles(files) {
   list.innerHTML = "";
 
   if (files.length === 0) {
-    list.textContent = "No documents available yet.";
-    return;
-  }
+  list.innerHTML = `
+    <div class="empty-state">
+      <div class="empty-icon">📂</div>
+      <h3>No Documents Yet</h3>
+      <p>Learning materials for this module will appear here soon.</p>
+    </div>
+  `;
+  return;
+    }
 
    [...files].sort((a, b) =>
   new Date(b.created_at || 0) - new Date(a.created_at || 0)
