@@ -750,7 +750,19 @@ function displayFiles(files) {
   );
 
   const sortedFiles = [...categoryFiles].sort((a, b) => {
-    return new Date(b.created_at || 0) - new Date(a.created_at || 0);
+    if (sortValue === "newest") {
+      return new Date(b.created_at || 0) - new Date(a.created_at || 0);
+    }
+
+    if (sortValue === "oldest") {
+      return new Date(a.created_at || 0) - new Date(b.created_at || 0);
+    }
+
+    if (sortValue === "az") {
+      return a.name.localeCompare(b.name);
+    }
+
+    return 0;
   });
 
   displayFiles(sortedFiles);
