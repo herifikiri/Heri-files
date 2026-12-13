@@ -752,12 +752,13 @@ async function deleteFile(path){
 window.isAdmin = false;
 loadFiles();
 function chooseStream(stream) {
+  window.selectedStream = stream;
+
   document.getElementById("welcomeHeader").style.display = "none";
   document.getElementById("streamSection").style.display = "none";
-  document.getElementById("libraryPage").style.display = "block";
 
-  window.selectedStream = stream;
-}
+  document.getElementById("libraryPage").style.display = "block";
+  }
 
 function backToWelcome() {
   document.getElementById("libraryPage").style.display = "none";
