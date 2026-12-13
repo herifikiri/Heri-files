@@ -1099,9 +1099,16 @@ function displayFiles(files) {
 
     // File information
     const details = document.createElement("p");
-    details.textContent =
-      "Module: " + file.category +
-      " | Type: " + file.documentType;
+    const typeIcons = {
+  "Notes": "📝",
+  "Assignments": "📚",
+  "Past Papers": "📄"
+};
+
+details.textContent =
+  "Module: " + file.category +
+  " | Type: " + (typeIcons[file.documentType] || "📁") +
+  " " + file.documentType;
 
     const uploadDate = document.createElement("p");
 
