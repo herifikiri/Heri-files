@@ -539,6 +539,42 @@ footer {
   overflow-wrap: anywhere;
   word-break: break-word;
   }
+  /* PREMIUM MODULE CARDS */
+
+.category-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.category-grid button {
+  background: linear-gradient(145deg, #102b50, #1b4778);
+  color: #ffffff;
+  border: 1px solid #d4a72c;
+  border-radius: 15px;
+  padding: 18px 12px;
+  min-width: 0;
+  width: 100%;
+  box-sizing: border-box;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+
+.category-grid button:hover {
+  border-color: #f5c542;
+  transform: translateY(-2px);
+}
+
+.category-grid .module-count {
+  color: #f5c542;
+  font-size: 12px;
+}
+
+@media (max-width: 480px) {
+  .category-grid {
+    grid-template-columns: 1fr;
+  }
+  }
 </style>
 </head>
 <body>
