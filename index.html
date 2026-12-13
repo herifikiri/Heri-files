@@ -1134,7 +1134,13 @@ details.textContent =
     if (window.isAdmin) {
       const del = document.createElement("button");
       del.textContent = "Delete";
-      del.onclick = () => deleteFile(path);
+      del.onclick = () => {
+  const confirmDelete = confirm("Are you sure you want to delete this document?");
+
+  if (confirmDelete) {
+    deleteFile(path);
+  }
+};
 
       actions.appendChild(del);
     }
