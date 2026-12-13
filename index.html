@@ -660,7 +660,9 @@ function displayFiles(files) {
     return;
   }
 
-  files.forEach(file => {
+  [...files].sort((a, b) =>
+  new Date(b.created_at || 0) - new Date(a.created_at || 0)
+).forEach(file => {
     const path = file.storagePath;
 
     const { data } = db.storage
