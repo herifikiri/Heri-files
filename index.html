@@ -726,6 +726,21 @@ function displayFiles(files) {
     list.appendChild(item);
   });
     }
+  function applySorting() {
+  const sortValue = document.getElementById("sortFiles").value;
+
+  const category = document.getElementById("categoryTitle").textContent;
+
+  const categoryFiles = allFiles.filter(
+    file => file.category === category
+  );
+
+  const sortedFiles = [...categoryFiles].sort((a, b) => {
+    return new Date(b.created_at || 0) - new Date(a.created_at || 0);
+  });
+
+  displayFiles(sortedFiles);
+  }
   let selectedCategory = "";
 
 function openCategory(category) {
