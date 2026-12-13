@@ -820,6 +820,13 @@ img, input, select, button {
   box-shadow: 0 0 10px rgba(245, 197, 66, 0.35);
   outline: none;
 }
+  .loading-message {
+  color: #f5c542;
+  text-align: center;
+  padding: 25px 10px;
+  font-weight: bold;
+  font-size: 15px;
+    }
 </style>
 </head>
 <body>
@@ -1007,7 +1014,7 @@ let allFiles = [];
 
 async function loadFiles(){
   const list = document.getElementById("fileList");
-  list.textContent = "Loading files...";
+  list.innerHTML = '<p class="loading-message">Loading academic materials...</p>';
 
   const categories = [
     "Linear Algebra",
