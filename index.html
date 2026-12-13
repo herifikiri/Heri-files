@@ -666,9 +666,25 @@ function displayFiles(files) {
     return;
   }
 
-  [...files].sort((a, b) =>
-  new Date(b.created_at || 0) - new Date(a.created_at || 0)
-).forEach(file => {
+   const sortValue = document.getElementById("sortFiles").value;
+
+const sortedFiles = [...files].sort((a, b) => {
+  if (sortValue === "newest") {
+    return new Date(b.created_at || 0) - new Date(a.created_at || 0);
+  }
+
+  if (sortValue === "oldest") {
+    return new Date(a.created_at || 0) - new Date(b.created_at || 0);
+  }
+
+  if (sortValue === "az") {
+    return a.name.localeCompare(b.name);
+  }
+
+  return 0;
+});
+
+sortedFiles.forEach(file => {
     const path = file.storagePath;
 
     const { data } = db.storage
