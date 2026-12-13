@@ -827,6 +827,63 @@ img, input, select, button {
   font-weight: bold;
   font-size: 15px;
     }
+  .stream-intro {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: linear-gradient(135deg, #061a35, #123c70);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  animation: introFade 3.5s ease-in-out;
+}
+
+.intro-content {
+  padding: 20px;
+  animation: introZoom 3s ease-in-out;
+}
+
+.intro-content h1 {
+  color: #f5c542;
+  font-size: 32px;
+  letter-spacing: 6px;
+}
+
+.intro-content h2 {
+  color: white;
+  font-size: 27px;
+  margin: 20px 0;
+}
+
+.intro-content p {
+  color: #dbeafe;
+  font-size: 16px;
+}
+
+.intro-content span {
+  color: #f5c542;
+  font-size: 11px;
+  letter-spacing: 2px;
+}
+
+@keyframes introZoom {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes introFade {
+  0% { opacity: 0; }
+  15% { opacity: 1; }
+  80% { opacity: 1; }
+  100% { opacity: 0; }
+  }
 </style>
 </head>
 <body>
