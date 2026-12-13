@@ -367,6 +367,38 @@ footer {
   font-weight: bold;
   text-decoration: none;
 }
+  /* FIX DOCUMENTS HORIZONTAL SCROLL */
+
+#fileList {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+#fileList .file {
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  overflow-wrap: anywhere;
+}
+
+#fileList .file > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  max-width: 100%;
+}
+
+#fileList .file a {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+#libraryPage {
+  max-width: 100%;
+  box-sizing: border-box;
+  overflow-x: hidden;
+}
 </style>
 </head>
 <body>
