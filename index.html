@@ -539,6 +539,12 @@ footer {
 </select>
 <input
   id="search"
+  <label for="sortFiles">Sort Documents:</label>
+<select id="sortFiles" onchange="applySorting()">
+  <option value="newest">Newest First</option>
+  <option value="oldest">Oldest First</option>
+  <option value="az">A–Z</option>
+</select>
   type="search"
   placeholder="Search documents..."
   oninput="filterFiles()"
