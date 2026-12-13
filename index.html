@@ -727,9 +727,6 @@ footer {
 }
 
 @media (max-width: 380px) {
-  .filter-section {
-    grid-template-columns: 1fr;
-  }
   }
 </style>
 </head>
@@ -839,15 +836,13 @@ footer {
 <div id="documentsPage" style="display:none;">
   <button type="button" onclick="backToCategories()">← Back to Modules</button>
   <h2 id="categoryTitle"></h2>
-  <div class="filter-section">
-<div>    
+  <div class="filter-section">  
 <label for="typeFilter">Browse by Type</label>
 <select id="typeFilter" onchange="filterFiles()">
   <option value="Notes">Notes</option>
   <option value="Assignments">Assignments</option>
   <option value="Past Papers">Past Papers</option>
 </select>
-  <div>
   <label for="sortFiles">Sort Documents:</label>
 <select id="sortFiles" onchange="applySorting()">
   <option value="newest">Newest First</option>
