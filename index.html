@@ -1440,9 +1440,16 @@ function chooseStream(stream) {
 
   document.getElementById("welcomeHeader").style.display = "none";
   document.getElementById("streamSection").style.display = "none";
+  document.getElementById("libraryPage").style.display = "none";
 
-  document.getElementById("libraryPage").style.display = "block";
-  }
+  document.getElementById("introStreamName").textContent = stream.toUpperCase();
+  document.getElementById("streamIntro").style.display = "flex";
+
+  setTimeout(() => {
+    document.getElementById("streamIntro").style.display = "none";
+    document.getElementById("libraryPage").style.display = "block";
+  }, 3500);
+    }
 
 function backToWelcome() {
   document.getElementById("libraryPage").style.display = "none";
