@@ -1394,6 +1394,13 @@ function backToWelcome() {
     © 2026 Heri Files. All Rights Reserved.
   </p>
   </footer>
+  <script>
+  const params = new URLSearchParams(window.location.search);
+
+  if (params.get("admin") === "1") {
+    document.getElementById("adminLogin").style.display = "block";
+  }
+  </script>
 </body>
 </html>
 
